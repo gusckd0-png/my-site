@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김현창 · 자기소개</title>
+<meta name="description" content="만화애니메이션학과 졸업, 드로잉과 애니메이팅을 좋아하는 김현창의 자기소개 페이지">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --paper: #fff;
+    --desk: #dcdcdc;
+    --gutter: 14px;
+    --line: 3px;
+    --title: "Black Han Sans", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --hand: "Nanum Pen Script", "Noto Sans KR", cursive;
+    --body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background-color: var(--desk);
+    background-image: radial-gradient(rgba(0,0,0,.12) 1px, transparent 1.2px);
+    background-size: 8px 8px;
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
+    word-break: keep-all;
+    padding: 28px 14px 48px;
+  }
+
+  /* ---------- 원고지 ---------- */
+  .page {
+    position: relative;
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    padding: 44px 40px 36px;
+    outline: 1px dashed #b5b5b5;      /* 기본틀(내경선) 느낌 */
+    outline-offset: -20px;
+  }
+  .trim { position: absolute; width: 18px; height: 18px; border-color: var(--ink); border-style: solid; }
+  .trim.tl { top: 8px; left: 8px;  border-width: 1px 0 0 1px; }
+  .trim.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+  .trim.bl { bottom: 8px; left: 8px;  border-width: 0 0 1px 1px; }
+  .trim.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+  .meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; letter-spacing: .12em; margin-bottom: 14px;
+  }
+  .meta b { font-family: var(--title); font-weight: 400; font-size: 15px; letter-spacing: .05em; }
+
+  /* ---------- 칸(코마) ---------- */
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gutter); }
+  .koma {
+    position: relative;
+    border: var(--line) solid var(--ink);
+    background: var(--paper);
+    overflow: hidden;
+    min-height: 180px;
+  }
+  .span-6 { grid-column: span 6; }
+  .span-4 { grid-column: span 4; }
+  .span-3 { grid-column: span 3; }
+  .span-2 { grid-column: span 2; }
+
+  .js .koma { opacity: 0; transform: translateY(26px) rotate(-.6deg); }
+  .js .koma.in {
+    opacity: 1; transform: none;
+    transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.3,1.35);
+  }
+
+  .tag {
+    position: absolute; top: 0; left: 0; z-index: 3;
+    background: var(--ink); color: var(--paper);
+    font-size: 13px; font-weight: 700; letter-spacing: .06em;
+    padding: 4px 12px 5px;
+  }
+
+  /* 집중선 */
+  .speed {
+    background: repeating-conic-gradient(from 0deg at 50% 52%, var(--ink) 0deg .9deg, var(--paper) .9deg 5deg);
+  }
+  .speed::before {
+    content: ""; position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 46% 40% at 50% 52%, var(--paper) 55%, rgba(255,255,255,0) 100%);
+  }
+  /* 스크린톤 */
+  .tone {
+    background-image: radial-gradient(var(--ink) 1.05px, transparent 1.35px);
+    background-size: 6px 6px;
+  }
+  .tone-light {
+    background-image: radial-gradient(var(--ink) .8px, transparent 1.05px);
+    background-size: 7px 7px;
+  }
+
+  /* ---------- 1. 표지 칸 ---------- */
+  .hero { min-height: 460px; display: grid; place-items: center; }
+  .hero-inner { position: relative; z-index: 1; text-align: center; padding: 40px 20px 80px; }
+  .chapter {
+    display: inline-block; background: var(--paper); border: 2px solid var(--ink);
+    padding: 3px 14px; font-weight: 700; font-size: 14px; letter-spacing: .2em; margin-bottom: 10px;
+  }
+  .name {
+    margin: 0; font-family: var(--title); font-weight: 400;
+    font-size: clamp(72px, 15vw, 168px); line-height: 1;
+    color: var(--paper);
+    -webkit-text-stroke: 4px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 7px 7px 0 var(--ink);
+    letter-spacing: .04em;
+  }
+
+  .bubble {
+    position: absolute; z-index: 2;
+    background: var(--paper); border: 3px solid var(--ink);
+    border-radius: 50% / 46%;
+    padding: 22px 34px; text-align: center;
+    font-weight: 700; line-height: 1.45;
+  }
+  .bubble::before, .bubble::after { content: ""; position: absolute; width: 0; height: 0; border-style: solid; }
+  .hero .bubble { right: 5%; bottom: 7%; max-width: 300px; font-size: 16px; transform: rotate(-2deg); }
+  .hero .bubble::before { left: 22%; top: -30px; border-width: 0 10px 30px 18px; border-color: transparent transparent var(--ink) transparent; transform: skewX(-18deg); }
+  .hero .bubble::after  { left: calc(22% + 4px); top: -22px; border-width: 0 7px 24px 13px; border-color: transparent transparent var(--paper) transparent; transform: skewX(-18deg); }
+
+  .sfx {
+    position: absolute; z-index: 2; font-family: var(--title); font-weight: 400;
+    color: var(--paper); -webkit-text-stroke: 2.5px var(--ink); paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--ink); pointer-events: none; user-select: none;
+  }
+  .hero .sfx { left: 5%; top: 12%; font-size: clamp(34px, 6vw, 60px); transform: rotate(-12deg); }
+
+  /* ---------- 2. 프로필 칸 ---------- */
+  .profile { padding: 54px 36px 40px; min-height: 260px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px 40px; }
+  .profile::after {
+    content: ""; position: absolute; right: -40px; bottom: -40px; width: 55%; height: 75%;
+    background-image: radial-gradient(var(--ink) 1px, transparent 1.3px); background-size: 6px 6px;
+    transform: rotate(-8deg); z-index: 0;
+  }
+  .caption-list { position: relative; z-index: 1; display: grid; gap: 12px; margin: 0; }
+  .caption {
+    display: grid; grid-template-columns: 96px 1fr; align-items: stretch;
+    border: 2px solid var(--ink); background: var(--paper); max-width: 440px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .caption dt { background: var(--ink); color: var(--paper); font-weight: 700; padding: 8px 12px; letter-spacing: .1em; white-space: nowrap; }
+  .caption dd { margin: 0; padding: 8px 14px; font-weight: 700; font-size: 17px; }
+  .caption:nth-child(2) { margin-left: 18px; }
+  .caption:nth-child(3) { margin-left: 36px; }
+
+  .thought {
+    position: relative; z-index: 1; margin: 0 40px 20px 0; max-width: 330px;
+    background: var(--paper); border: 3px solid var(--ink); border-radius: 40px;
+    padding: 14px 20px; font-family: var(--hand); font-size: 25px; line-height: 1.25; text-align: center;
+  }
+  .thought::before, .thought::after {
+    content: ""; position: absolute; background: var(--paper); border: 3px solid var(--ink); border-radius: 50%;
+  }
+  .thought::before { width: 18px; height: 18px; left: 30px; bottom: -22px; }
+  .thought::after  { width: 10px; height: 10px; left: 20px; bottom: -36px; }
+
+  /* ---------- 4·5. 체험 칸 ---------- */
+  .play { padding: 44px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .play h2 { margin: 0; font-family: var(--title); font-weight: 400; font-size: 28px; line-height: 1.1; }
+  .play p { margin: 0; font-size: 14px; }
+  .stage {
+    position: relative; border: 2px solid var(--ink); aspect-ratio: 4 / 3; background: var(--paper);
+  }
+  .stage { user-select: none; -webkit-user-select: none; }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #pad { touch-action: none; cursor: crosshair; }
+  .hint {
+    position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+    font-family: var(--hand); font-size: 30px; color: #8a8a8a;
+  }
+  .hint[hidden] { display: none; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; }
+  .btn {
+    font: inherit; font-size: 13px; font-weight: 700;
+    border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+    padding: 5px 11px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .06s, box-shadow .06s;
+  }
+  .btn:hover { background: #f0f0f0; }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .btn.on { background: var(--ink); color: var(--paper); }
+  .btn:focus-visible { outline: 3px dashed var(--ink); outline-offset: 2px; }
+
+  /* ---------- 6. 마지막 칸 ---------- */
+  .ending {
+    background: var(--ink); color: var(--paper); min-height: 200px;
+    display: grid; place-items: center; text-align: center; padding: 30px 20px;
+  }
+  .ending::before {
+    content: ""; position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.18) 0deg .6deg, transparent .6deg 7deg);
+  }
+  .ending > div { position: relative; }
+  .ending strong { display: block; font-family: var(--title); font-weight: 400; font-size: clamp(36px, 6vw, 60px); line-height: 1.1; }
+  .ending span { display: block; margin-top: 8px; letter-spacing: .4em; font-size: 13px; }
+
+  .foot { display: flex; justify-content: space-between; margin-top: 14px; font-size: 12px; letter-spacing: .1em; }
+
+  /* ---------- 우측상단 링크 버튼 ---------- */
+  .cal-link {
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    display: inline-flex; align-items: center; gap: 6px;
+    font: 700 14px var(--body); letter-spacing: .04em;
+    color: var(--ink); text-decoration: none;
+    background: var(--paper); border: 2px solid var(--ink);
+    padding: 7px 14px; box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .06s, box-shadow .06s;
+  }
+  .cal-link:hover { background: #f0f0f0; }
+  .cal-link:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .cal-link:focus-visible { outline: 3px dashed var(--ink); outline-offset: 3px; }
+  @media print { .cal-link { display: none; } }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 760px) {
+    .page { padding: 34px 22px 26px; outline-offset: -12px; }
+    .span-4, .span-3, .span-2 { grid-column: span 6; }
+    .hero { min-height: 420px; }
+    .hero .bubble { left: 6%; right: 6%; max-width: none; bottom: 5%; }
+    .caption { grid-template-columns: 5.4em 1fr; }
+    .caption dt { padding: 8px 10px; letter-spacing: .02em; }
+    .caption dd { font-size: 16px; }
+    .caption:nth-child(2), .caption:nth-child(3) { margin-left: 0; }
+    .profile { grid-template-columns: 1fr; padding: 50px 22px 40px; }
+    .thought { margin: 0 auto 16px; font-size: 22px; max-width: 280px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .koma, .js .koma.in { opacity: 1; transform: none; transition: none; }
+  }
+  @media print {
+    body { background: none; padding: 0; }
+    .page { box-shadow: none; }
+    .js .koma { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<a class="cal-link" href="http://101.79.23.239/calendar-spend.html" aria-label="지출 달력 열기">📅 지출 달력</a>
+
+<main class="page">
+  <span class="trim tl"></span><span class="trim tr"></span><span class="trim bl"></span><span class="trim br"></span>
+
+  <div class="meta"><b>김현창 자기소개</b><span>EPISODE 01 · P.01</span></div>
+
+  <div class="grid">
+
+    <!-- 1. 표지 -->
+    <section class="koma span-6 hero speed" aria-label="표지">
+      <span class="sfx" aria-hidden="true">두둥!</span>
+      <div class="hero-inner">
+        <div class="chapter">제1화 · 자기소개</div>
+        <h1 class="name">김현창</h1>
+      </div>
+      <p class="bubble">안녕하세요!<br>그림을 그리고, 움직이게 하는<br>김현창입니다.</p>
+    </section>
+
+    <!-- 2. 프로필 -->
+    <section class="koma span-6 profile" aria-labelledby="profile-title">
+      <span class="tag" id="profile-title">PROFILE</span>
+      <dl class="caption-list">
+        <div class="caption"><dt>성명</dt><dd>김현창</dd></div>
+        <div class="caption"><dt>학과</dt><dd>만화애니메이션학과 졸업</dd></div>
+        <div class="caption"><dt>관심분야</dt><dd>드로잉, 애니메이팅</dd></div>
+      </dl>
+      <p class="thought">선 하나로 시작해서<br>움직임으로 완성한다!</p>
+    </section>
+
+    <!-- 4. 드로잉 체험 -->
+    <section class="koma span-3 play" aria-labelledby="draw-title">
+      <span class="tag">관심분야 01</span>
+      <h2 id="draw-title">드로잉</h2>
+      <p>모든 장면은 한 줄의 선에서 시작합니다. 아래 칸에 직접 그려 보세요.</p>
+      <div class="stage">
+        <canvas id="pad" aria-label="자유롭게 그릴 수 있는 캔버스"></canvas>
+        <div class="hint" id="hint">여기에 그려 보세요 ✎</div>
+      </div>
+      <div class="tools" role="toolbar" aria-label="드로잉 도구">
+        <button class="btn" data-size="2" type="button">가는 펜</button>
+        <button class="btn on" data-size="5" type="button">보통 펜</button>
+        <button class="btn" data-size="11" type="button">굵은 펜</button>
+        <button class="btn" id="eraser" type="button" aria-pressed="false">지우개</button>
+        <button class="btn" id="clear" type="button">전부 지우기</button>
+        <button class="btn" id="save" type="button">PNG 저장</button>
+      </div>
+    </section>
+
+    <!-- 5. 애니메이팅 체험 -->
+    <section class="koma span-3 play" aria-labelledby="anim-title">
+      <span class="tag">관심분야 02</span>
+      <h2 id="anim-title">애니메이팅</h2>
+      <p>기본기의 시작, 공 튀기기. 찌그러짐과 늘어남(Squash &amp; Stretch)을 한 프레임씩 확인해 보세요.</p>
+      <div class="stage">
+        <canvas id="anim" aria-label="공 튀기기 애니메이션"></canvas>
+      </div>
+      <div class="tools" role="toolbar" aria-label="애니메이션 조작">
+        <button class="btn on" id="playBtn" type="button" aria-pressed="true">정지</button>
+        <button class="btn" id="prevBtn" type="button" aria-label="이전 프레임">◀ 이전</button>
+        <button class="btn" id="nextBtn" type="button" aria-label="다음 프레임">다음 ▶</button>
+        <button class="btn" id="onionBtn" type="button" aria-pressed="false">어니언 스킨</button>
+        <button class="btn" id="fpsBtn" type="button">12 FPS</button>
+      </div>
+    </section>
+
+    <!-- 6. 마지막 칸 -->
+    <section class="koma span-6 ending" aria-label="마무리">
+      <div>
+        <strong>다음 화에 계속…</strong>
+        <span>TO BE CONTINUED</span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="foot"><span>© 김현창</span><span>- 1 -</span></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 칸 등장 효과 ---------- */
+  var komas = document.querySelectorAll('.koma');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    komas.forEach(function (k) { io.observe(k); });
+  } else {
+    komas.forEach(function (k) { k.classList.add('in'); });
+  }
+
+  /* ---------- 드로잉 ---------- */
+  var pad = document.getElementById('pad');
+  var pctx = pad.getContext('2d');
+  var hint = document.getElementById('hint');
+  var penSize = 5, erasing = false, drawing = false, last = null;
+
+  function fitPad() {
+    var r = pad.getBoundingClientRect();
+    var d = window.devicePixelRatio || 1;
+    var w = Math.max(1, Math.round(r.width * d)), h = Math.max(1, Math.round(r.height * d));
+    if (w === pad.width && h === pad.height) return;
+    var keep = null;
+    if (pad.width > 1 && pad.height > 1) {
+      keep = document.createElement('canvas');
+      keep.width = pad.width; keep.height = pad.height;
+      keep.getContext('2d').drawImage(pad, 0, 0);
+    }
+    pad.width = w; pad.height = h;
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    pctx.fillStyle = '#fff';
+    pctx.fillRect(0, 0, w, h);
+    if (keep) pctx.drawImage(keep, 0, 0, w, h);
+    pctx.setTransform(d, 0, 0, d, 0, 0);
+    pctx.lineCap = 'round';
+    pctx.lineJoin = 'round';
+  }
+
+  function pos(e) {
+    var r = pad.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function width(e) {
+    if (erasing) return penSize * 4;
+    if (e.pointerType === 'pen' && e.pressure > 0) return penSize * (0.35 + e.pressure * 1.3);
+    return penSize;
+  }
+  function stroke(a, b, w) {
+    pctx.strokeStyle = erasing ? '#fff' : '#111';
+    pctx.lineWidth = w;
+    pctx.beginPath();
+    pctx.moveTo(a.x, a.y);
+    pctx.lineTo(b.x, b.y);
+    pctx.stroke();
+  }
+
+  pad.addEventListener('pointerdown', function (e) {
+    drawing = true;
+    hint.hidden = true;
+    if (pad.setPointerCapture) pad.setPointerCapture(e.pointerId);
+    last = pos(e);
+    stroke(last, { x: last.x + 0.01, y: last.y }, width(e));
+    e.preventDefault();
+  });
+  pad.addEventListener('pointermove', function (e) {
+    if (!drawing) return;
+    var p = pos(e);
+    stroke(last, p, width(e));
+    last = p;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+    pad.addEventListener(t, function () { drawing = false; });
+  });
+
+  var sizeBtns = document.querySelectorAll('[data-size]');
+  var eraserBtn = document.getElementById('eraser');
+  function setEraser(on) {
+    erasing = on;
+    eraserBtn.classList.toggle('on', on);
+    eraserBtn.setAttribute('aria-pressed', String(on));
+  }
+  sizeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      penSize = Number(b.getAttribute('data-size'));
+      sizeBtns.forEach(function (x) { x.classList.toggle('on', x === b); });
+      setEraser(false);
+    });
+  });
+  eraserBtn.addEventListener('click', function () { setEraser(!erasing); });
+  document.getElementById('clear').addEventListener('click', function () {
+    pctx.save();
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    pctx.fillStyle = '#fff';
+    pctx.fillRect(0, 0, pad.width, pad.height);
+    pctx.restore();
+    hint.hidden = false;
+  });
+  document.getElementById('save').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.download = 'my-drawing.png';
+    a.href = pad.toDataURL('image/png');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  /* ---------- 애니메이팅: 공 튀기기 ---------- */
+  var anim = document.getElementById('anim');
+  var actx = anim.getContext('2d');
+  var FRAMES = 16;
+  var frame = 0, playing = !reduceMotion, onion = false, fps = 12;
+  var AW = 0, AH = 0, tonePattern = null;
+
+  function makeTone() {
+    var c = document.createElement('canvas');
+    c.width = c.height = 6;
+    var g = c.getContext('2d');
+    g.fillStyle = '#111';
+    g.beginPath(); g.arc(3, 3, 1.1, 0, Math.PI * 2); g.fill();
+    tonePattern = actx.createPattern(c, 'repeat');
+  }
+
+  function fitAnim() {
+    var r = anim.getBoundingClientRect();
+    var d = window.devicePixelRatio || 1;
+    AW = r.width; AH = r.height;
+    anim.width = Math.max(1, Math.round(AW * d));
+    anim.height = Math.max(1, Math.round(AH * d));
+    actx.setTransform(d, 0, 0, d, 0, 0);
+    makeTone();
+    drawFrame();
+  }
+
+  // 한 사이클 = 한 번 튀기기. 0프레임이 바닥 접촉(찌그러짐).
+  function ballAt(i) {
+    var t = i / FRAMES;
+    var u = 2 * t - 1;
+    var height = 1 - u * u;           // 포물선 (0 → 1 → 0)
+    var speed = Math.abs(u);          // 바닥 근처일수록 빠름
+    var sx = 1, sy = 1;
+    if (i === 0) { sx = 1.38; sy = 0.62; }
+    else if (speed > 0.55) { sy = 1 + (speed - 0.55) * 0.55; sx = 1 / sy; }
+    return { h: height, sx: sx, sy: sy };
+  }
+
+  function ballGeom(i) {
+    var b = ballAt(i);
+    var ground = AH * 0.8;
+    var r = Math.min(AW, AH) * 0.075;
+    var y = ground - r * b.sy - b.h * AH * 0.5;
+    return { x: AW * 0.5, y: y, r: r, sx: b.sx, sy: b.sy, h: b.h, ground: ground };
+  }
+
+  function drawBall(g, outlineOnly, alpha) {
+    actx.save();
+    actx.globalAlpha = alpha;
+    actx.translate(g.x, g.y);
+    actx.scale(g.sx, g.sy);
+    actx.beginPath();
+    actx.arc(0, 0, g.r, 0, Math.PI * 2);
+    if (outlineOnly) {
+      actx.setLineDash([4, 4]);
+      actx.lineWidth = 2;
+      actx.strokeStyle = '#111';
+      actx.stroke();
+    } else {
+      actx.fillStyle = '#111';
+      actx.fill();
+      actx.beginPath();
+      actx.arc(-g.r * 0.35, -g.r * 0.38, g.r * 0.22, 0, Math.PI * 2);
+      actx.fillStyle = '#fff';
+      actx.fill();
+    }
+    actx.restore();
+  }
+
+  function drawFrame() {
+    if (!AW) return;
+    actx.clearRect(0, 0, AW, AH);
+    actx.fillStyle = '#fff';
+    actx.fillRect(0, 0, AW, AH);
+
+    var g = ballGeom(frame);
+
+    // 바닥
+    actx.strokeStyle = '#111';
+    actx.lineWidth = 3;
+    actx.setLineDash([]);
+    actx.beginPath();
+    actx.moveTo(AW * 0.08, g.ground);
+    actx.lineTo(AW * 0.92, g.ground);
+    actx.stroke();
+    actx.lineWidth = 1.5;
+    for (var x = AW * 0.1; x < AW * 0.9; x += 14) {
+      actx.beginPath();
+      actx.moveTo(x, g.ground + 4);
+      actx.lineTo(x - 8, g.ground + 14);
+      actx.stroke();
+    }
+
+    // 그림자 (스크린톤)
+    var sw = g.r * (1.5 - g.h * 0.8);
+    actx.save();
+    actx.fillStyle = tonePattern || '#999';
+    actx.beginPath();
+    actx.ellipse(g.x, g.ground - 1, sw, sw * 0.22, 0, 0, Math.PI * 2);
+    actx.fill();
+    actx.restore();
+
+    // 어니언 스킨
+    if (onion) {
+      drawBall(ballGeom((frame - 2 + FRAMES) % FRAMES), true, 0.35);
+      drawBall(ballGeom((frame - 1 + FRAMES) % FRAMES), true, 0.7);
+    }
+
+    drawBall(g, false, 1);
+
+    // 효과음
+    if (frame === 0 || frame === 1) {
+      actx.save();
+      actx.translate(g.x + g.r * 2.4, g.ground - g.r * 1.6);
+      actx.rotate(-0.18);
+      actx.font = Math.round(AH * 0.11) + 'px "Black Han Sans", "Noto Sans KR", sans-serif';
+      actx.textAlign = 'left';
+      actx.lineJoin = 'round';
+      actx.lineWidth = 5;
+      actx.strokeStyle = '#111';
+      actx.strokeText('통!', 0, 0);
+      actx.fillStyle = '#fff';
+      actx.fillText('통!', 0, 0);
+      actx.restore();
+      // 충격선
+      actx.lineWidth = 2;
+      actx.strokeStyle = '#111';
+      for (var k = -2; k <= 2; k++) {
+        var a = -Math.PI / 2 + k * 0.45;
+        actx.beginPath();
+        actx.moveTo(g.x + Math.cos(a) * g.r * 1.7, g.ground + Math.sin(a) * g.r * 1.1);
+        actx.lineTo(g.x + Math.cos(a) * g.r * 2.4, g.ground + Math.sin(a) * g.r * 1.6);
+        actx.stroke();
+      }
+    }
+
+    // 프레임 표시
+    actx.font = '700 12px "Noto Sans KR", sans-serif';
+    actx.textAlign = 'left';
+    actx.fillStyle = '#111';
+    actx.fillRect(8, 8, 104, 22);
+    actx.fillStyle = '#fff';
+    actx.fillText('FRAME ' + String(frame + 1).padStart(2, '0') + ' / ' + FRAMES, 14, 23);
+  }
+
+  var lastTick = 0;
+  function loop(now) {
+    if (playing && now - lastTick >= 1000 / fps) {
+      lastTick = now;
+      frame = (frame + 1) % FRAMES;
+      drawFrame();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  var playBtn = document.getElementById('playBtn');
+  var onionBtn = document.getElementById('onionBtn');
+  var fpsBtn = document.getElementById('fpsBtn');
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? '정지' : '재생';
+    playBtn.classList.toggle('on', on);
+    playBtn.setAttribute('aria-pressed', String(on));
+  }
+  playBtn.addEventListener('click', function () { setPlaying(!playing); });
+  document.getElementById('prevBtn').addEventListener('click', function () {
+    setPlaying(false); frame = (frame - 1 + FRAMES) % FRAMES; drawFrame();
+  });
+  document.getElementById('nextBtn').addEventListener('click', function () {
+    setPlaying(false); frame = (frame + 1) % FRAMES; drawFrame();
+  });
+  onionBtn.addEventListener('click', function () {
+    onion = !onion;
+    onionBtn.classList.toggle('on', onion);
+    onionBtn.setAttribute('aria-pressed', String(onion));
+    drawFrame();
+  });
+  fpsBtn.addEventListener('click', function () {
+    fps = fps === 12 ? 24 : (fps === 24 ? 6 : 12);
+    fpsBtn.textContent = fps + ' FPS';
+  });
+
+  /* ---------- 초기화 ---------- */
+  var resizeQueued = false;
+  window.addEventListener('resize', function () {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(function () { resizeQueued = false; fitPad(); fitAnim(); });
+  });
+
+  fitPad();
+  fitAnim();
+  setPlaying(playing);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawFrame);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
